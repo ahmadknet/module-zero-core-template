@@ -2,21 +2,15 @@ import { Injectable } from '@angular/core';
 import { PermissionCheckerService } from 'abp-ng2-module';
 import { AppSessionService } from '../session/app-session.service';
 
-import {
-    CanActivate, Router,
-    ActivatedRouteSnapshot,
-    RouterStateSnapshot,
-    CanActivateChild
-} from '@angular/router';
+import { Router, ActivatedRouteSnapshot, RouterStateSnapshot } from '@angular/router';
 
 @Injectable()
-export class AppRouteGuard implements CanActivate, CanActivateChild {
-
+export class AppRouteGuard {
     constructor(
         private _permissionChecker: PermissionCheckerService,
         private _router: Router,
-        private _sessionService: AppSessionService,
-    ) { }
+        private _sessionService: AppSessionService
+    ) {}
 
     canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): boolean {
         if (!this._sessionService.user) {

@@ -27,9 +27,7 @@ import { TenantChangeDialogComponent } from './tenant/tenant-change-dialog.compo
         SharedModule,
         ServiceProxyModule,
         AccountRoutingModule,
-        ModalModule.forChild()
-    ],
-    declarations: [
+        ModalModule.forChild(),
         AccountComponent,
         LoginComponent,
         RegisterComponent,
@@ -40,11 +38,5 @@ import { TenantChangeDialogComponent } from './tenant/tenant-change-dialog.compo
         TenantChangeComponent,
         TenantChangeDialogComponent,
     ],
-    entryComponents: [
-        // tenant
-        TenantChangeDialogComponent
-    ]
 })
-export class AccountModule {
-
-}
+export class AccountModule {}
